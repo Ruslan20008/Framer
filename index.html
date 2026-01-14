@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Interactive particle animation with Three.js">
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+    
+    <title>Particle Animation | Interactive Canvas</title>
+    
+    
+    <link rel="stylesheet" href="styles.css" />
+    
+    
+    <link rel="preload" href="script.js" as="script">
+    
+    
+    <script type="module" src="script.js" defer></script>
+  </head>
+  
+  <body>
+   
+    <div id="app" role="main" aria-label="Interactive particle animation">
+      
+      <canvas 
+        id="canvas" 
+        role="presentation" 
+        aria-hidden="true"
+        title="Particle animation canvas"
+      >
+        
+        <p class="canvas-fallback">
+          Your browser does not support the HTML5 canvas element. 
+          Please try using a modern browser to view this interactive animation.
+        </p>
+      </canvas>
+      
+      
+      <div class="buttons">
+        <button 
+          type="button" 
+          id="colors-btn"
+          aria-label="Randomize particle colors"
+          title="Click to change colors randomly"
+        >
+          <span class="button-icon">🎨</span>
+          <span class="button-text">Random colors</span>
+        </button>
+        
+        <a 
+          href="https://www.framer.com/@kevin-levron/" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          aria-label="Visit Framer component by Kevin Levron (opens in new tab)"
+          class="framer-link"
+        >
+          <span class="link-icon">⚡</span>
+          <span class="link-text">Framer Component</span>
+        </a>
+        
+        
+        <a 
+          href="https://github.com" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          aria-label="View source code on GitHub (opens in new tab)"
+          class="github-link"
+        >
+          <span class="link-icon">💻</span>
+          <span class="link-text">Source Code</span>
+        </a>
+      </div>
+      
+      
+      <div class="license-info" role="contentinfo">
+        <p>
+          Licensed under 
+          <a 
+            href="https://creativecommons.org/licenses/by-nc-sa/4.0/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            aria-label="Creative Commons Attribution-NonCommercial-ShareAlike 4.0 license (opens in new tab)"
+          >
+            CC BY-NC-SA 4.0
+          </a>
+        </p>
+        <p class="license-details">
+          Attribution — You must give appropriate credit.<br>
+          NonCommercial — You may not use the material for commercial purposes.
+        </p>
+      </div>
+      
+      
+      <div class="loading" id="loading-indicator" aria-live="polite">
+        <div class="loading-spinner"></div>
+        <p>Loading particle animation...</p>
+      </div>
+    </div>
+    
+    
+    <script>
+      
+      document.addEventListener('DOMContentLoaded', () => {
+        
+        document.documentElement.setAttribute('data-theme', 'light');
+        
+        
+        window.addEventListener('error', (event) => {
+          console.error('Error loading resources:', event.error);
+          const loadingIndicator = document.getElementById('loading-indicator');
+          if (loadingIndicator) {
+            loadingIndicator.innerHTML = `
+              <p style="color: #ff4444;">Error loading animation.</p>
+              <button onclick="location.reload()">Retry</button>
+            `;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
